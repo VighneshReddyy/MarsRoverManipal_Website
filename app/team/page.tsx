@@ -9,6 +9,7 @@ import { motion } from "framer-motion"
 import { Linkedin, Github, Globe, Building2, Award } from "lucide-react"
 import { facultyAdvisors, type FacultyAdvisor } from "@/lib/faculty-advisors-data"
 import cachedSheets from "@/lib/cached_sheets.json"
+import newTeamMembers from "@/lib/new_team_members.json"
 
 interface TeamMember {
   name: string
@@ -157,6 +158,9 @@ function TeamSection({ title, subtitle, members, isBoard = false, badgeText }: T
                     <p className="text-xs text-neutral-300 font-medium tracking-wide uppercase leading-relaxed max-w-[240px]">
                       {member.position}
                     </p>
+                  )}
+                  {member.domain && (
+                    <p className="text-xs text-neutral-400 mt-1.5">{member.domain}</p>
                   )}
                 </div>
 
@@ -329,10 +333,20 @@ export default function TeamPage() {
         members={seniorTeamMembers}
       />
 
+      <TeamSection
+        title="Rover Team"
+        members={getMembersFromList(newTeamMembers.rover)}
+      />
+
       {/* 3. Senior Researchers Section */}
       <TeamSection
         title="Senior Researchers"
         members={seniorResearchers}
+      />
+
+      <TeamSection
+        title="Junior Researchers"
+        members={getMembersFromList(newTeamMembers.research)}
       />
 
       {/* 4. Faculty Advisors Section */}

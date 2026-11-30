@@ -5,7 +5,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { motion } from "framer-motion"
 import { useState } from "react"
-import { ExternalLink, Trophy, Medal, Award, Images } from "lucide-react"
+import { ExternalLink, Trophy, Medal, Award, Images, ChevronLeft, ChevronRight } from "lucide-react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
 interface Competition {
@@ -13,6 +13,7 @@ interface Competition {
   name: string
   year: string
   position: string
+  host?: boolean
   info: string
   image: string
   website?: string
@@ -93,6 +94,7 @@ const competitionData: CompetitionCategory[] = [
         name: "IRC 2026",
         year: "2026",
         position: "7th Place",
+        host: true,
         info: "In the International Rover Challenge 2026, Mars Rover Manipal competed against premier collegiate teams in intense field maneuvers, securing 7th place overall with strong showings in autonomous traversal and manipulation tasks.",
         image: "/irc2026/1.jpeg",
         website: "https://www.spaceroboticssociety.org/events/international-rover-challenge/",
@@ -322,7 +324,12 @@ const competitionData: CompetitionCategory[] = [
 
 function getPositionBadge(position: string) {
   const lower = position.toLowerCase()
-  if (lower.includes("1st") || lower.includes("first")) {
+  if (lower === "host") {
+    return {
+      icon: <Award className="w-4 h-4 text-blue-400" />,
+      color: "border-blue-500/40 bg-blue-950/60 text-blue-300",
+    }
+  } else if (lower.includes("1st") || lower.includes("first")) {
     return {
       icon: <Trophy className="w-4 h-4 text-yellow-400" />,
       color: "border-yellow-500/40 bg-yellow-950/60 text-yellow-300",
@@ -347,6 +354,11 @@ function getPositionBadge(position: string) {
 function CompetitionCard({ competition, index }: { competition: Competition; index: number }) {
   const badge = getPositionBadge(competition.position)
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null)
+  const [fullscreenPhoto, setFullscreenPhoto] = useState<number | null>(null)
+  const photos = competition.photos ?? []
+  const movePhoto = (direction: number) => {
+    setFullscreenPhoto((current) => current === null ? null : (current + direction + photos.length) % photos.length)
+  }
 
   return (
     <motion.div
@@ -372,6 +384,11 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
           <div className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold ${badge.color}`}>{badge.icon}<span>{competition.position}</span></div>
+          {competition.host && (
+            <div className="mb-4 ml-2 inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-950/60 px-3 py-1.5 text-sm font-semibold text-blue-300">
+              <Award className="w-4 h-4 text-blue-400" /><span>Host</span>
+            </div>
+          )}
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-xl font-bold text-white group-hover:text-[#ff8a4c] transition-colors">
               {competition.name}
@@ -400,7 +417,7 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
             </a>
           )}
           {competition.photos && competition.photos.length > 0 && (
-            <Dialog onOpenChange={(open) => setSelectedPhoto(open ? competition.photos?.[0] ?? null : null)}>
+            <Dialog onOpenChange={(open) => { setSelectedPhoto(open ? competition.photos?.[0] ?? null : null); if (!open) setFullscreenPhoto(null) }}>
               <DialogTrigger asChild>
                 <button className="inline-flex items-center gap-1.5 rounded-md border border-[#ff8a4c]/40 px-3 py-1.5 text-xs font-mono text-[#ff8a4c] transition-colors hover:bg-[#ff8a4c]/10">
                   <Images className="w-3.5 h-3.5" /> Photos
@@ -409,17 +426,32 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
               <DialogContent className="max-h-[95vh] max-w-6xl overflow-y-auto border-neutral-800 bg-neutral-950 text-white">
                 <DialogHeader><DialogTitle>{competition.name} Photos</DialogTitle></DialogHeader>
                 {selectedPhoto && (
-                  <div className="relative h-[55vh] sm:h-[65vh] rounded-lg bg-neutral-900">
+                  <button type="button" onClick={() => setFullscreenPhoto(photos.indexOf(selectedPhoto))} aria-label="Open selected photo full screen" className="relative block w-full h-[55vh] sm:h-[65vh] rounded-lg bg-neutral-900">
                     <Image src={selectedPhoto} alt={`${competition.name} selected photo`} fill className="object-contain" sizes="90vw" />
-                  </div>
+                  </button>
                 )}
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                   {competition.photos.map((photo, i) => (
-                    <button key={photo} type="button" onClick={() => setSelectedPhoto(photo)} aria-label={`View ${competition.name} photo ${i + 1}`} className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff8a4c]">
+                    <button key={photo} type="button" onClick={() => { setSelectedPhoto(photo); setFullscreenPhoto(i) }} aria-label={`View ${competition.name} photo ${i + 1} full screen`} className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff8a4c]">
                       <Image src={photo} alt={`${competition.name} photo ${i + 1}`} fill className="object-contain" sizes="(max-width: 640px) 90vw, 40vw" />
                     </button>
                   ))}
                 </div>
+                <Dialog open={fullscreenPhoto !== null} onOpenChange={(open) => { if (!open) setFullscreenPhoto(null) }}>
+                  <DialogContent className="h-[100dvh] w-screen max-w-none sm:max-w-none rounded-none border-0 bg-black p-0 text-white" onKeyDown={(event) => { if (event.key === "ArrowLeft") { event.preventDefault(); movePhoto(-1) } if (event.key === "ArrowRight") { event.preventDefault(); movePhoto(1) } }}>
+                    <DialogTitle className="sr-only">{competition.name} full screen photo viewer</DialogTitle>
+                    {fullscreenPhoto !== null && (
+                      <>
+                        <Image src={photos[fullscreenPhoto]} alt={`${competition.name} photo ${fullscreenPhoto + 1} of ${photos.length}`} fill unoptimized sizes="100vw" className="object-contain" />
+                        {photos.length > 1 && <>
+                          <button type="button" onClick={() => movePhoto(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/70 p-3 text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ChevronLeft /></button>
+                          <button type="button" onClick={() => movePhoto(1)} aria-label="Next photo" className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/70 p-3 text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ChevronRight /></button>
+                        </>}
+                        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-sm">{fullscreenPhoto + 1} / {photos.length}</span>
+                      </>
+                    )}
+                  </DialogContent>
+                </Dialog>
               </DialogContent>
             </Dialog>
           )}

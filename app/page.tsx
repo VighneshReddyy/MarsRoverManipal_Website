@@ -1073,6 +1073,13 @@ export default function Home() {
 
       {/* Hero Header */}
       <header className="home" id="home">
+        <section className="hero" id="hero">
+          <h1 className="load">
+            <span className="w"><span style={{ "--i": 0 } as any}>Design</span></span>{" "}
+            <span className="w"><span style={{ "--i": 1 } as any}>to</span></span>{" "}
+            <span className="w"><span style={{ "--i": 2 } as any}><em>Discover.</em></span></span>
+          </h1>
+        </section>
         <div className="fade"></div>
         <a className="cue" href="#about" ref={cueRef} aria-label="Scroll to about">
           <i></i>
