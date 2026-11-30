@@ -45,7 +45,7 @@ function getMembersFromList(list: any[]): TeamMember[] {
     image: convertDriveUrl(m["link to image"] || m.image || ""),
     year: m.year || "",
     position: m.position || "",
-    domain: m.domain || "",
+    domain: m.domain?.trim().toLowerCase() === "ai" ? "AI & Automation" : m.domain || "",
     description: m.description || "",
     expertise: "", // deliberately omitted to satisfy specialization removal
     linkedin: m.linkedin || "",
@@ -335,18 +335,13 @@ export default function TeamPage() {
 
       <TeamSection
         title="Rover Team"
-        members={getMembersFromList(newTeamMembers.rover)}
+        members={getMembersFromList(newTeamMembers.rover).sort((a, b) => a.name.localeCompare(b.name))}
       />
 
       {/* 3. Senior Researchers Section */}
       <TeamSection
-        title="Senior Researchers"
-        members={seniorResearchers}
-      />
-
-      <TeamSection
-        title="Junior Researchers"
-        members={getMembersFromList(newTeamMembers.research)}
+        title="Researchers"
+        members={[...seniorResearchers, ...getMembersFromList(newTeamMembers.research)].sort((a, b) => a.name.localeCompare(b.name))}
       />
 
       {/* 4. Faculty Advisors Section */}
