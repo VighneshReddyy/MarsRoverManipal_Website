@@ -11,7 +11,7 @@ const sponsors = [
   { name: "NVIDIA", logo: "/sponsors/NVIDIA.jpg" },
   { name: "Altium Designer", logo: "/sponsors/altium_designer.png" },
   { name: "ANSYS", logo: "/sponsors/ansys.png" },
-  { name: "PCB Power", logo: "/sponsors/PCB_Power.png" },
+  { name: "EasyEDA", logo: "/sponsors/easyeda.jpeg" },
   { name: "Solidworks", logo: "/sponsors/Solidworks.png" },
   { name: "Sujanand", logo: "/sponsors/Sujanand.png" },
   { name: "Wheeleez", logo: "/sponsors/Wheeleez.png" },
@@ -295,21 +295,21 @@ export default function SponsorshipPage() {
             {/* Contact Details */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Aarish Patel</p>
-                <a href="tel:+919769572334" className="text-yellow-400 hover:text-yellow-300 transition-colors">
-                  +91 97695 72334
+                <p className="font-semibold text-white">Sanjana Puranik</p>
+                <a href="tel:+918310454208" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+                  +91 831 045 4208
                 </a>
               </div>
               <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Kedar Pradeep Vetal</p>
-                <a href="tel:+919699975047" className="text-yellow-400 hover:text-yellow-300 transition-colors">
-                  +91 96999 75047
+                <p className="font-semibold text-white">Sanchit</p>
+                <a href="tel:+919344012331" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+                  +91 93440 12331
                 </a>
               </div>
               <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Krishna Biranje</p>
-                <a href="tel:+916362384646" className="text-yellow-400 hover:text-yellow-300 transition-colors">
-                  +91 63623 84646
+                <p className="font-semibold text-white">Dhruv Shankar Banerjee</p>
+                <a href="tel:+918296027954" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+                  +91 82960 27954
                 </a>
               </div>
             </div>
