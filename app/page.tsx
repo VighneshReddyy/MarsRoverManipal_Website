@@ -12,7 +12,6 @@ export default function Home() {
   const figRef = useRef<HTMLElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const heroRef = useRef<HTMLElement | null>(null);
   const cueRef = useRef<HTMLAnchorElement | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -167,11 +166,6 @@ export default function Home() {
 
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-      }
-
-      if (heroRef.current && p < 1) {
-        heroRef.current.style.transform = `translate3d(0, ${(p * h * 0.2).toFixed(1)}px, 0)`;
-        heroRef.current.style.opacity = Math.max(0, 1 - p * 1.7).toFixed(3);
       }
 
       if (canvasRef.current && p < 1) {
@@ -1079,31 +1073,8 @@ export default function Home() {
 
       {/* Hero Header */}
       <header className="home" id="home">
-        <section className="hero" id="hero" ref={heroRef}>
-          <h1 className="load">
-            <span className="w">
-              <span style={{ "--i": 0 } as any}>Design</span>
-            </span>{" "}
-            <span className="w">
-              <span style={{ "--i": 1 } as any}>to</span>
-            </span>{" "}
-            <span className="w">
-              <span style={{ "--i": 2 } as any}>
-                <em>Discover.</em>
-              </span>
-            </span>
-          </h1>
-          <p>
-            Mars Rover Manipal is a student team building a six-wheeled, five-bar-suspension rover
-            with a manipulator arm, engineered to work where the ground gives no guarantees.
-          </p>
-          <Link className="cta" href="/team">
-            Explore the team →
-          </Link>
-        </section>
         <div className="fade"></div>
-        <a className="cue" href="#about" ref={cueRef}>
-          <span>Scroll</span>
+        <a className="cue" href="#about" ref={cueRef} aria-label="Scroll to about">
           <i></i>
         </a>
       </header>
