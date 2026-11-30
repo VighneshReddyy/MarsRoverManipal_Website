@@ -22,7 +22,7 @@ export const facultyAdvisors: FacultyAdvisor[] = [
     img: "/Faculty Advisors/ujjwal.webp",
     pos: "Head of Department, MIT Bangalore",
     dept: "Department of Electronics & Communication Engineering",
-    year: "2021-Present",
+    year: "2021-2026",
   },
   {
     id: 3,

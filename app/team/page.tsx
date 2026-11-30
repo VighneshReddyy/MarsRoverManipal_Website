@@ -6,7 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { TiltCard } from "@/components/ui/tilt-card"
 import { motion } from "framer-motion"
-import { Linkedin, Github, Globe, Building2, Award } from "lucide-react"
+import { Linkedin, Github, Globe, Building2, Award, Phone } from "lucide-react"
 import { facultyAdvisors, type FacultyAdvisor } from "@/lib/faculty-advisors-data"
 import cachedSheets from "@/lib/cached_sheets.json"
 import newTeamMembers from "@/lib/new_team_members.json"
@@ -22,6 +22,7 @@ interface TeamMember {
   linkedin?: string
   github?: string
   website?: string
+  phone?: string
 }
 
 // Convert Google Drive view link to direct thumbnail URL
@@ -51,6 +52,7 @@ function getMembersFromList(list: any[]): TeamMember[] {
     linkedin: m.linkedin || "",
     github: m.github || "",
     website: m["website ( others )"] || m.website || "",
+    phone: m.phone || "",
   }))
 }
 
@@ -213,6 +215,11 @@ function TeamSection({ title, subtitle, members, isBoard = false, badgeText }: T
                       <Globe size={18} />
                     </a>
                   )}
+                  {member.phone && (
+                    <a href={`tel:${member.phone.replace(/\s/g, "")}`} className="text-neutral-400 hover:text-[#ff8a4c] transition-colors p-1" aria-label={`Call ${member.name}`} title={member.phone}>
+                      <Phone size={18} />
+                    </a>
+                  )}
                 </div>
               </TiltCard>
             </motion.div>
@@ -273,6 +280,7 @@ function FacultyAdvisorsSection({ advisors }: { advisors: FacultyAdvisor[] }) {
 
                 {/* Content Info */}
                 <div className="flex-1 flex flex-col items-center justify-center my-3 w-full z-20">
+                  <p className="text-xs font-mono text-[#ff8a4c] mb-2">{advisor.year}</p>
                   <h3 className="text-lg font-bold text-white mb-1.5 leading-snug group-hover:text-[#ff8a4c] transition-colors">
                     {advisor.name}
                   </h3>
