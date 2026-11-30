@@ -335,13 +335,18 @@ export default function TeamPage() {
 
       <TeamSection
         title="Rover Team"
-        members={getMembersFromList(newTeamMembers.rover).sort((a, b) => a.name.localeCompare(b.name))}
+        members={getMembersFromList(newTeamMembers.rover).sort((a, b) =>
+          (a.domain || "").localeCompare(b.domain || "") || a.name.localeCompare(b.name)
+        )}
       />
 
       {/* 3. Senior Researchers Section */}
       <TeamSection
         title="Researchers"
-        members={[...seniorResearchers, ...getMembersFromList(newTeamMembers.research)].sort((a, b) => a.name.localeCompare(b.name))}
+        members={[...seniorResearchers, ...getMembersFromList(newTeamMembers.research)].sort((a, b) =>
+          (a.position === "Senior Researcher" ? 0 : 1) - (b.position === "Senior Researcher" ? 0 : 1) ||
+          (a.domain || "").localeCompare(b.domain || "") || a.name.localeCompare(b.name)
+        )}
       />
 
       {/* 4. Faculty Advisors Section */}

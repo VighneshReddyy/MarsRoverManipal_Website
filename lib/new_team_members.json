@@ -52,7 +52,8 @@
       "domain": "Electronics and Control Systems",
       "position": "",
       "linkedin": "https://www.linkedin.com/in/advait-vaidya-656886adv",
-      "github": "https://github.com/adv1606"
+      "github": "https://github.com/adv1606",
+      "image": "/team-27/Advait_ECS (1).jpg"
     },
     {
       "name": "Suchir Majalee",
@@ -137,56 +138,58 @@
   "research": [
     {
       "name": "Vashisth Chandak",
-      "domain": "Electronics and Control Systems",
+      "domain": "Research ECS",
       "position": "Junior Researcher",
       "linkedin": "www.linkedin.com/in/vashist-chandak-693179317",
       "github": "https://github.com/vashisthchandak024",
-      "image": "/team-27/Vashisth Chandak.jpg"
+      "image": "/team-27/Vashisth Chandak_Research ECS.jpg"
     },
     {
       "name": "Yashmmit Kadam",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "www.linkedin.com/in/yashmmit-kadam",
       "github": "",
-      "image": "/team-27/Yashmmit Kadam.jpg"
+      "image": "/team-27/Yashmmit Kadam_ResearchAI.jpg"
     },
     {
       "name": "Arnav Chokhawala",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "linkedin.com/in/arnav-chokhawala",
-      "github": "github.com/zooks31415"
+      "github": "github.com/zooks31415",
+      "image": "/team-27/Arnav Chokhawala_ResearchAI.jpg"
     },
     {
       "name": "Shaunak Mohagaonkar",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "https://www.linkedin.com/in/shaunak-mohagaonkar-0402a5318/",
-      "github": "https://github.com/Mshaunak"
+      "github": "https://github.com/Mshaunak",
+      "image": "/team-27/Shaunak Mohagaonkar_ResearchAI.jpg"
     },
     {
       "name": "Siddhant Shivam",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "https://www.linkedin.com/in/siddhantshivam/",
       "github": "https://github.com/sidshivam625",
-      "image": "/team-27/Siddhant Shivam.jpg"
+      "image": "/team-27/Siddhant Shivam_ResearchAI.jpg"
     },
     {
       "name": "Niyathi Yadiki",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "https://www.linkedin.com/in/niyathiyadiki/",
       "github": "https://github.com/krypt0bait"
     },
     {
       "name": "Raj Manish",
-      "domain": "AI & Automation",
+      "domain": "Research AI",
       "position": "Junior Researcher",
       "linkedin": "https://www.linkedin.com/in/raj-manish-0862b02a2/",
       "github": "https://github.com/Rajmanishh",
-      "image": "/team-27/Raj Manish.jpg"
+      "image": "/team-27/Raj Manish_ResearchAI.jpg"
     }
   ]
 }
